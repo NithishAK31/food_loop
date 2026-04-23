@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – FoodLoop</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Dashboard</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="" id="logoutLink">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <div id="userInfo"></div>
+
+        <!-- Donor Section -->
+        <section id="donorSection" style="display: none;">
+            <h2>Donor: Manage Food</h2>
+            <h3>Create Food Listing</h3>
+            <form id="createFoodForm">
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description" required>
+                <label for="quantity">Quantity:</label>
+                <input type="text" id="quantity" name="quantity" required>
+                <label for="expiry_date">Expiry Date:</label>
+                <input type="date" id="expiry_date" name="expiry_date" required>
+                <button type="submit">Post Food</button>
+            </form>
+            <h3>Your Foods</h3>
+            <ul id="donorFoodsList"></ul>
+            <h3>Incoming Requests</h3>
+            <ul id="donorRequestsList"></ul>
+        </section>
+
+        <!-- NGO Section -->
+        <section id="ngoSection" style="display: none;">
+            <h2>NGO: Find Food</h2>
+            <form id="searchFoodForm">
+                <label for="stateSearch">State:</label>
+                <select id="stateSearch" name="state"></select>
+                <label for="districtSearch">District:</label>
+                <select id="districtSearch" name="district" disabled></select>
+                <button type="submit">Search</button>
+            </form>
+            <h3>Available Foods</h3>
+            <ul id="availableFoodsList"></ul>
+            <h3>Your Requests</h3>
+            <ul id="ngoRequestsList"></ul>
+            <h3>Assign Volunteer</h3>
+            <div id="assignVolunteerSection"></div>
+        </section>
+
+        <!-- Volunteer Section -->
+        <section id="volunteerSection" style="display: none;">
+            <h2>Volunteer: Manage Assignments</h2>
+            <button id="toggleAvailabilityBtn">Toggle Availability</button>
+            <p id="volunteerAvailability"></p>
+            <h3>Your Assignments</h3>
+            <ul id="assignmentsList"></ul>
+        </section>
+    </main>
+    <!-- States/districts data and dashboard logic -->
+    <script type="module" src="static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+python-jose[cryptography]
+passlib[bcrypt]
+
+# Pin bcrypt to a stable version. Newer releases (e.g. 5.0.0) removed
+# internal attributes relied on by passlib, which causes runtime errors and
+# warnings when hashing passwords【753758987798036†L289-L293】【76201598015736†L175-L182】. Version 4.3.0 is the last
+# known stable release that works with passlib.
+bcrypt==4.3.0
+python-multipart
+pydantic
+jinja2
+email-validator

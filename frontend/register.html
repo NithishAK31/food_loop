@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register – FoodLoop</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Register</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    <main>
+        <form id="registerForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="password">Password:</label>
+            <!--
+                Bcrypt truncates passwords beyond 72 bytes. To avoid runtime errors
+                when hashing (e.g. "password cannot be longer than 72 bytes"),
+                enforce a reasonable maximum length on the client side. Users
+                should choose strong passwords under this limit.
+            -->
+            <input type="password" id="password" name="password" required maxlength="72">
+            <label for="role">Role:</label>
+            <select id="role" name="role" required>
+                <option value="donor">Donor</option>
+                <option value="ngo">NGO</option>
+                <option value="volunteer">Volunteer</option>
+            </select>
+            <label for="stateSelect">State:</label>
+            <!-- Use a select element for states populated by states.js -->
+            <select id="stateSelect" name="state" required></select>
+            <label for="districtSelect">District:</label>
+            <!-- District select is populated based on the chosen state -->
+            <select id="districtSelect" name="district" required disabled></select>
+            <button type="submit">Register</button>
+        </form>
+        <div id="registerMessage"></div>
+    </main>
+    <!-- States and districts data -->
+    <script type="module" src="static/js/states.js"></script>
+    <!-- Registration logic -->
+    <script type="module" src="static/js/register.js"></script>
+</body>
+</html>
